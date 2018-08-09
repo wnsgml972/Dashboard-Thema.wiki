@@ -1,4 +1,4 @@
-Generic Routing Encapsulation
+__GRE - Generic Routing Encapsulation__
  
 `191.168.10.1`  
 sudo ip tunnel add tunnel1 mode gre remote 192.168.10.1 local 192.168.10.2 dev enp0s8 key 100  
