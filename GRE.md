@@ -12,8 +12,8 @@ sudo tc qdisc add dev tunnel2 root handle 1:0 tbf rate 950Mbit burst 500k latenc
  
  
 `192.168.10.2`  
-sudo ip tunnel add tunnel1 mode gre remote 192.168.10.2 local 192.168.10.1 dev enp26s0f0 key 100  
-sudo ip tunnel add tunnel2 mode gre remote 192.168.10.2 local 192.168.10.1 dev enp26s0f0 key 200  
+sudo ip tunnel add tunnel1 mode gre remote 192.168.10.2 local 192.168.10.1 dev enp0s8  key 100  
+sudo ip tunnel add tunnel2 mode gre remote 192.168.10.2 local 192.168.10.1 dev enp0s8 key 200  
 sudo ifconfig tunnel1 192.168.100.1 netmask 255.255.255.252 pointopoint 192.168.100.2  
 sudo ifconfig tunnel1 mtu 1500 up  
 sudo ifconfig tunnel2 192.168.200.1 netmask 255.255.255.252 pointopoint 192.168.200.2  
