@@ -1,8 +1,6 @@
 Generic Routing Encapsulation
  
-`191.168.10.1`
-
-
+`191.168.10.1`  
 sudo ip tunnel add tunnel1 mode gre remote 192.168.10.1 local 192.168.10.2 dev enp0s8 key 100  
 sudo ip tunnel add tunnel2 mode gre remote 192.168.10.1 local 192.168.10.2 dev enp0s8 key 200  
 sudo ifconfig tunnel1 192.168.100.2 netmask 255.255.255.252 pointopoint 192.168.100.1  
@@ -33,6 +31,6 @@ sudo tc qdisc change dev tunnel1 root handle 1:0 tbf rate 5Mbit burst 500k laten
 sudo tc qdisc add dev tunnel2 root handle 1:0 tbf rate 950Mbit burst 500k latency 1ms  
  
 `차등 트래픽 START`  
-'Both Side`  
+`Both Side`  
 sudo tc qdisc change dev tunnel1 root handle 1:0 tbf rate 50Mbit burst 500k latency 1ms  
 sudo tc qdisc change dev tunnel2 root handle 1:0 tbf rate 850Mbit burst 500k latency 1ms  
